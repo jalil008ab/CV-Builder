@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-width=1.0">
+    <title>Premium CV Builder</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Premium Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- html2pdf for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <!-- Animated Glowing Background -->
+    <div class="bg-effects">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar for Inputs (Glassmorphism) -->
+        <aside class="sidebar-controls">
+            <div class="header">
+                <h1>CV Builder <i class="ph-fill ph-sparkle" style="color: #f472b6;"></i></h1>
+                <p>Craft your professional story</p>
+            </div>
+            
+            <form id="cv-form">
+                <div class="form-section">
+                    <h2><i class="ph-fill ph-user-circle"></i> Personal Info</h2>
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="input-name" placeholder="John Doe" value="Abdujalil Abdugafurov">
+                    </div>
+                    <div class="input-group">
+                        <label>Job Title</label>
+                        <input type="text" id="input-title" placeholder="AI Web Developer" value="AI-Powered Web Developer">
+                    </div>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="input-email" placeholder="john@example.com" value="abdujalil@example.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Phone</label>
+                        <input type="text" id="input-phone" placeholder="+1 234 567 890" value="+998 90 123 45 67">
+                    </div>
+                    <div class="input-group">
+                        <label>Location</label>
+                        <input type="text" id="input-location" placeholder="City, Country" value="Tashkent, Uzbekistan">
+                    </div>
+                    <div class="input-group">
+                        <label>Professional Summary</label>
+                        <textarea id="input-summary" rows="4" placeholder="Brief professional summary...">I specialize in building ultra-fast, premium-quality websites at highly affordable prices by leveraging advanced AI technologies. I deliver modern, responsive, and stunning web applications in record time, transforming ideas into reality with unmatched efficiency.</textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2><i class="ph-fill ph-briefcase"></i> Experience</h2>
+                    <p class="helper-text">Format: Company | Role | Dates</p>
+                    <textarea id="input-experience" rows="6">AI Web Solutions | Lead Developer | 2023 - Present
+- Architect and develop high-performance web platforms utilizing advanced AI tools.
+- Deliver premium glassmorphism UIs and modern interactive designs in days, not months.
+- Provide highly affordable, top-tier web solutions for businesses and startups.
+
+Freelance | Web Developer | 2021 - 2023
+- Created stunning landing pages and business sites.
+- Focused on rapid prototyping and user experience.</textarea>
+                </div>
+                
+                <div class="form-section">
+                    <h2><i class="ph-fill ph-graduation-cap"></i> Education</h2>
+                    <p class="helper-text">Format: Institution | Degree | Year</p>
+                    <textarea id="input-education" rows="4">Self-Taught & AI Assisted | Prompt Engineering & Web Dev | 2022 - Present
+- Mastered AI-assisted coding methodologies
+- Specialized in rapid full-stack deployment</textarea>
+                </div>
+
+                <div class="form-section">
+                    <h2><i class="ph-fill ph-code"></i> Skills</h2>
+                    <p class="helper-text">Comma separated list</p>
+                    <input type="text" id="input-skills" placeholder="HTML, CSS, JS, React" value="AI Prompt Engineering, Rapid Web Development, UI/UX Design, HTML5 & CSS3, JavaScript, AI-Assisted Coding">
+                </div>
+            </form>
+
+            <button class="btn-download" id="download-btn">
+                <i class="ph-bold ph-download-simple"></i> Download PDF
+            </button>
+        </aside>
+
+        <!-- Preview Area -->
+        <main class="preview-area">
+            <div class="paper" id="cv-template">
+                <!-- CV Content rendered here dynamically -->
+                <header class="cv-header">
+                    <h1 id="cv-name">Abdujalil Abdugafurov</h1>
+                    <h3 id="cv-title">Frontend Developer</h3>
+                    <div class="contact-info">
+                        <span id="cv-email"><i class="ph-fill ph-envelope-simple"></i> email@example.com</span>
+                        <span id="cv-phone"><i class="ph-fill ph-phone"></i> +998 90 123 45 67</span>
+                        <span id="cv-location"><i class="ph-fill ph-map-pin"></i> Tashkent, Uzbekistan</span>
+                    </div>
+                </header>
+                
+                <div class="cv-body">
+                    <div class="cv-main">
+                        <section class="cv-section">
+                            <h2 class="section-title"><i class="ph-fill ph-user"></i> Profile</h2>
+                            <p id="cv-summary">Summary text here...</p>
+                        </section>
+
+                        <section class="cv-section">
+                            <h2 class="section-title"><i class="ph-fill ph-briefcase-metal"></i> Experience</h2>
+                            <div id="cv-experience-list" class="experience-list">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="cv-sidebar">
+                        <section class="cv-section">
+                            <h2 class="section-title"><i class="ph-fill ph-student"></i> Education</h2>
+                            <div id="cv-education-list">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </section>
+                        
+                        <section class="cv-section">
+                            <h2 class="section-title"><i class="ph-fill ph-lightning"></i> Skills</h2>
+                            <ul class="skills-list" id="cv-skills-list">
+                                <!-- Rendered by JS -->
+                            </ul>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
