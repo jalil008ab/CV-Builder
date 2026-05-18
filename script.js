@@ -10,6 +10,9 @@ function updatePreview() {
     const phone = document.getElementById('input-phone').value;
     document.getElementById('cv-phone').innerHTML = phone ? `<i class="ph-fill ph-phone"></i> ${phone}` : '';
     
+    const telegram = document.getElementById('input-telegram').value;
+    document.getElementById('cv-telegram').innerHTML = telegram ? `<i class="ph-fill ph-telegram-logo"></i> ${telegram}` : '';
+    
     const location = document.getElementById('input-location').value;
     document.getElementById('cv-location').innerHTML = location ? `<i class="ph-fill ph-map-pin"></i> ${location}` : '';
     
